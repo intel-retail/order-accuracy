@@ -241,6 +241,11 @@ services:
       - ${MODELS_DIR:-./models}:/app/models
       - ${DATASETS_DIR:-./datasets}:/app/datasets
       - ${RESULTS_DIR:-./results}/frame-selector-in:/app/debug/frame-selector-in  # Debug frames for Order Recall
+    devices:
+      - ${OVMS_DEVICE_NODE:-/dev/dri}:${OVMS_DEVICE_NODE:-/dev/dri}  # GPU/NPU access for OpenVINO (/dev/accel when TARGET_DEVICE=NPU)
+    group_add:
+      - "${VIDEO_GID:-video}"
+      - "${RENDER_GID:-render}"
     environment:
       # Multi-station mode: single instance handles all stations
       MULTI_STATION_MODE: "true"

@@ -712,8 +712,6 @@ _yolo_device = "cpu"
 _ov_device = _target_device  # e.g. "CPU" or "GPU"
 try:
     import openvino as _ov
-except ImportError:
-    import openvino.runtime as _ov
     _orig_compile = _ov.Core.compile_model
 
     def _patched_compile(self, model_or_path, device_name=None, config=None, **kwargs):
