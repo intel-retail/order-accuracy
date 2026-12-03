@@ -96,8 +96,13 @@ BENCHMARK_ITERATIONS ?= 8
 BENCHMARK_DURATION ?= 180
 BENCHMARK_TARGET_FPS ?= 15.0
 TARGET_DEVICE ?= GPU
-# Automatically select CPU-only OVMS image when TARGET_DEVICE=CPU
-OVMS_IMAGE ?= $(if $(filter CPU,$(TARGET_DEVICE)),openvino/model_server:2026.3.1,openvino/model_server:2026.3.1-gpu)
+# OVMS image per target device (override OVMS_IMAGE or OVMS_IMAGE_NPU to pin another tag):
+#   CPU -> CPU-only image
+#   NPU -> newer image: older images bundle an NPU driver/compiler that cannot detect recent NPU
+#          platforms ("Unsupported platform: 'AUTO_DETECT'")
+#   GPU -> default GPU image
+OVMS_IMAGE_NPU ?= openvino/model_server:2026.5.0-gpu
+OVMS_IMAGE ?= $(if $(filter CPU,$(TARGET_DEVICE)),openvino/model_server:2026.3.1,$(if $(filter NPU,$(TARGET_DEVICE)),$(OVMS_IMAGE_NPU),openvino/model_server:2026.3.1-gpu))
 # The NPU is exposed to the OVMS container through /dev/accel instead of /dev/dri.
 OVMS_DEVICE_NODE ?= $(if $(filter NPU,$(TARGET_DEVICE)),/dev/accel,/dev/dri)
 # Path to the exported OVMS model directory (relative to dine-in/)
