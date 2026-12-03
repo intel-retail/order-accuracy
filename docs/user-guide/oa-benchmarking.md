@@ -8,7 +8,7 @@ Test your Order Accuracy pipeline performance on various hardware configurations
 
 > [!IMPORTANT]
 >
-> **Inference Device:** The default device is `GPU`. To switch to `CPU`, you must do **both** steps below, otherwise the model will be exported for the wrong device:
+> **Inference Device:** The default device is `GPU`. To switch to `CPU` or `NPU`, you must do **both** steps below, otherwise the model will be exported for the wrong device:
 >
 >    <!--hide_directive::::{tab-set}
 >    :::{tab-item}hide_directive--> **Dine-In**
@@ -17,7 +17,7 @@ Test your Order Accuracy pipeline performance on various hardware configurations
 > 1. Set this variable in your `.env` file:
 >
 >    ```bash
->    TARGET_DEVICE=CPU      # used by setup_models.sh and docker-compose
+>    TARGET_DEVICE=CPU      # or NPU — used by setup_models.sh and docker-compose
 >    ```
 >
 > 2. Re-export the model for the new device:
@@ -35,8 +35,8 @@ Test your Order Accuracy pipeline performance on various hardware configurations
 > 1. Set **both** variables in your `.env` file:
 >
 >    ```bash
->    TARGET_DEVICE=CPU      # used by setup_models.sh and docker-compose
->    OPENVINO_DEVICE=CPU    # used by the Makefile benchmark targets
+>    TARGET_DEVICE=CPU      # or NPU — used by setup_models.sh and docker-compose
+>    OPENVINO_DEVICE=CPU    # or NPU — used by the Makefile benchmark targets
 >    ```
 >
 > 2. Re-export the model for the new device:
