@@ -200,6 +200,7 @@ The VLM (MiniCPM-V-4.5 INT4) can run on the Intel® NPU.
 > The first start compiles the model for the NPU and can take several minutes; wait until `curl http://localhost:8002/v1/config` reports `AVAILABLE`.
 > `make up` fails (via `check-device`) if the exported model does not match `TARGET_DEVICE=NPU`; re-run `setup_models.sh` in that case.
 > The model is shared with Take-Away, so switching the device here also changes the model used by Take-Away.
+> Older OVMS images (for example 2026.3.1) bundle an NPU driver and compiler that cannot detect recent NPU platforms and fail with `Unsupported platform: 'AUTO_DETECT'`. When `TARGET_DEVICE=NPU`, the Makefile therefore selects `openvino/model_server:2026.5.0-gpu` (override with `OVMS_IMAGE_NPU`). If you use `docker compose` directly, set `OVMS_IMAGE` in `.env`.
 
 ## Quick Reference
 

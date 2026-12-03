@@ -701,6 +701,11 @@ _target_device = (
     os.environ.get("TARGET_DEVICE")
     or os.environ.get("OPENVINO_DEVICE", "CPU")
 ).upper()
+if _target_device == "NPU":
+    # Only the VLM runs on the NPU; this image has no NPU user-space driver, so
+    # compiling YOLO for the NPU crashes the process.
+    logger.warning("YOLO does not run on the NPU; using CPU for frame selection")
+    _target_device = "CPU"
 # "cpu" satisfies select_device() on Intel-only (no CUDA) systems.
 # Actual OpenVINO execution device is controlled via the monkey-patch below.
 _yolo_device = "cpu"
