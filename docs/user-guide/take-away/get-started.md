@@ -188,7 +188,7 @@ The VLM (MiniCPM-V-4.5 INT4) can run on the Intel® NPU. Only the VLM runs on th
 4. Start the services with `make up`. The Makefile maps `/dev/accel` (instead of `/dev/dri`) into the OVMS container. If you use `docker compose` directly, also set `OVMS_DEVICE_NODE=/dev/accel` in `.env`.
 
 > [!NOTE]
-> Older OVMS images (for example 2026.3.1) bundle an NPU driver and compiler that cannot detect recent NPU platforms and fail with `Unsupported platform: 'AUTO_DETECT'`. When `TARGET_DEVICE=NPU`, the Makefile therefore selects `openvino/model_server:2026.5.0-gpu` (override with `OVMS_IMAGE_NPU`). If you use `docker compose` directly, set `OVMS_IMAGE` in `.env`.
+> Older OVMS images (for example 2026.3.1) bundle an NPU driver and compiler that cannot detect recent NPU platforms and fail with `Unsupported platform: 'AUTO_DETECT'`. When `TARGET_DEVICE=NPU`, the Makefile therefore selects `openvino/model_server:2026.5.0-gpu` (override with `OVMS_IMAGE_NPU`). If you use `docker compose` directly, set `OVMS_IMAGE=openvino/model_server:2026.5.0-gpu` and `YOLO_DEVICE=CPU` in `.env`, alongside `OVMS_DEVICE_NODE=/dev/accel`. YOLO frame selection is not supported on the NPU, so the frame-selector exits with an error if `YOLO_DEVICE` is not set to `CPU`.
 
 > [!NOTE]
 > The first start compiles the model for the NPU and can take several minutes; wait until `curl http://localhost:8001/v1/config` reports `AVAILABLE`.
