@@ -62,7 +62,8 @@ def run_worker(input_q, output_q, model_path: str, conf_threshold: float = 0.25)
     #   "Invalid CUDA device" errors in select_device() in 8.3.0, causing every
     #   inference call to throw and fall through to the has_objects=True fallback.
     target_device = (
-        os.environ.get('TARGET_DEVICE')
+        os.environ.get('YOLO_DEVICE')
+        or os.environ.get('TARGET_DEVICE')
         or os.environ.get('OPENVINO_DEVICE', 'CPU')
     ).upper()
     # "cpu" is the only device string select_device() accepts on Intel-only systems.
@@ -103,6 +104,10 @@ def run_worker(input_q, output_q, model_path: str, conf_threshold: float = 0.25)
                 model_path = fp32_path
         model = YOLO(model_path, task="detect")
         model.overrides['device'] = yolo_device
+        # Ultralytics builds the OpenVINO backend on the first prediction, so for CPU
+        # warm up while compile_model is still patched; otherwise AUTO would be used.
+        if ov_device == "CPU":
+            model(np.zeros((640, 640, 3), dtype=np.uint8), verbose=False)
         log.info(f"YOLO model loaded: {model_path} (pytorch_device={yolo_device}, ov_device={ov_device})")
     except Exception as e:
         log.error(f"Failed to load YOLO model ({e}) — will return has_objects=True for all frames")
