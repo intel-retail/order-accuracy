@@ -95,6 +95,12 @@ def run_worker(input_q, output_q, model_path: str, conf_threshold: float = 0.25)
     model = None
     try:
         from ultralytics import YOLO
+        if not os.path.isdir(model_path):
+            # INT8 quantization can be unavailable (setup_models.sh keeps only FP32 then)
+            fp32_path = model_path.replace("yolo11n_int8_openvino_model", "yolo11n_openvino_model")
+            if fp32_path != model_path and os.path.isdir(fp32_path):
+                log.warning(f"YOLO model not found at {model_path}; falling back to FP32 model {fp32_path}")
+                model_path = fp32_path
         model = YOLO(model_path, task="detect")
         model.overrides['device'] = yolo_device
         log.info(f"YOLO model loaded: {model_path} (pytorch_device={yolo_device}, ov_device={ov_device})")

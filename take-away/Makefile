@@ -63,7 +63,7 @@ OVMS_DEVICE_NODE ?= $(if $(filter NPU,$(TARGET_DEVICE)),/dev/accel,/dev/dri)
 # Select YOLO model: INT8 for CPU (fast integer ops), FP32 for GPU (avoids INT8 op fall-backs
 # that degrade GPU utilisation). Honoured by docker-compose via ${YOLO_MODEL_PATH}.
 # YOLO frame selection never runs on the NPU (the frame-selector image has no NPU user-space driver and
-# crashes with SIGSEGV); only the VLM uses the NPU, so YOLO falls back to CPU.
+# crashes with SIGSEGV); only the VLM uses the NPU, so YOLO is kept on CPU.
 YOLO_DEVICE ?= $(if $(filter NPU,$(TARGET_DEVICE)),CPU,$(TARGET_DEVICE))
 YOLO_MODEL_PATH ?= $(if $(filter CPU,$(YOLO_DEVICE)),/models/yolo11n_int8_openvino_model,/models/yolo11n_openvino_model)
 
