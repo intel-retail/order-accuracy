@@ -241,10 +241,19 @@ services:
       - ${MODELS_DIR:-./models}:/app/models
       - ${DATASETS_DIR:-./datasets}:/app/datasets
       - ${RESULTS_DIR:-./results}/frame-selector-in:/app/debug/frame-selector-in  # Debug frames for Order Recall
+    devices:
+      - ${OVMS_DEVICE_NODE:-/dev/dri}:${OVMS_DEVICE_NODE:-/dev/dri}  # GPU/NPU access for OpenVINO (/dev/accel when TARGET_DEVICE=NPU)
+    group_add:
+      - "${VIDEO_GID:-video}"
+      - "${RENDER_GID:-render}"
     environment:
       # Multi-station mode: single instance handles all stations
       MULTI_STATION_MODE: "true"
       WORKERS: ${WORKERS:-1}
+      # Device the YOLO detector (yolo_worker.py) should compile/run on; must
+      # match TARGET_DEVICE so the selector doesn't silently default to CPU.
+      TARGET_DEVICE: ${TARGET_DEVICE:-CPU}
+      OPENVINO_DEVICE: ${OPENVINO_DEVICE:-${TARGET_DEVICE:-CPU}}
       # Debug frame saving
       DEBUG_FRAMES_ENABLED: ${DEBUG_FRAMES_ENABLED:-true}
       # Clean up stale frames from MinIO on startup (ensures fresh start for benchmarking)
