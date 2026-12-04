@@ -701,6 +701,15 @@ _target_device = (
     os.environ.get("TARGET_DEVICE")
     or os.environ.get("OPENVINO_DEVICE", "CPU")
 ).upper()
+if _target_device == "NPU":
+    # Only the VLM runs on the NPU; this image has no NPU user-space driver, so
+    # compiling YOLO for the NPU crashes the process (SIGSEGV).
+    logger.error(
+        "YOLO frame selection is not supported on the NPU (TARGET_DEVICE=NPU). "
+        "Set YOLO_DEVICE=CPU (or GPU) so only the VLM runs on the NPU; "
+        "'make up' does this automatically."
+    )
+    raise SystemExit(1)
 # "cpu" satisfies select_device() on Intel-only (no CUDA) systems.
 # Actual OpenVINO execution device is controlled via the monkey-patch below.
 _yolo_device = "cpu"
@@ -746,6 +755,10 @@ else:
 try:
     model = YOLO(str(_yolo_model_path), task="detect")
     model.overrides["device"] = _yolo_device
+    # Ultralytics builds the OpenVINO backend lazily on the first prediction, so for CPU
+    # warm up while compile_model is still patched; otherwise AUTO would be used.
+    if _ov_device == "CPU":
+        model(np.zeros((640, 640, 3), dtype=np.uint8), verbose=False)
     logger.info(f"YOLO model loaded: {_yolo_model_path} (pytorch_device={_yolo_device}, ov_device={_ov_device})")
 finally:
     # Restore original compile_model to avoid side-effects on other OV models in this process
