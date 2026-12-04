@@ -51,13 +51,21 @@ VLM_BACKEND ?= ovms
 OVMS_ENDPOINT ?= http://ovms-vlm:8000
 OVMS_MODEL_NAME ?= openbmb/MiniCPM-V-4_5-int4
 OPENVINO_DEVICE ?= $(TARGET_DEVICE)
-# Automatically select CPU-only OVMS image when TARGET_DEVICE=CPU
-OVMS_IMAGE ?= $(if $(filter CPU,$(TARGET_DEVICE)),openvino/model_server:2026.3.1,openvino/model_server:2026.3.1-gpu)
+# OVMS image per target device (override OVMS_IMAGE or OVMS_IMAGE_NPU to pin another tag):
+#   CPU -> CPU-only image
+#   NPU -> newer image: older images bundle an NPU driver/compiler that cannot detect recent NPU
+#          platforms ("Unsupported platform: 'AUTO_DETECT'")
+#   GPU -> default GPU image
+OVMS_IMAGE_NPU ?= openvino/model_server:2026.5.0-gpu
+OVMS_IMAGE ?= $(if $(filter CPU,$(TARGET_DEVICE)),openvino/model_server:2026.3.1,$(if $(filter NPU,$(TARGET_DEVICE)),$(OVMS_IMAGE_NPU),openvino/model_server:2026.3.1-gpu))
 # The NPU is exposed to the OVMS container through /dev/accel instead of /dev/dri.
 OVMS_DEVICE_NODE ?= $(if $(filter NPU,$(TARGET_DEVICE)),/dev/accel,/dev/dri)
 # Select YOLO model: INT8 for CPU (fast integer ops), FP32 for GPU (avoids INT8 op fall-backs
 # that degrade GPU utilisation). Honoured by docker-compose via ${YOLO_MODEL_PATH}.
-YOLO_MODEL_PATH ?= $(if $(filter CPU,$(TARGET_DEVICE)),/models/yolo11n_int8_openvino_model,/models/yolo11n_openvino_model)
+# YOLO frame selection never runs on the NPU (the frame-selector image has no NPU user-space driver and
+# crashes with SIGSEGV); only the VLM uses the NPU, so YOLO is kept on CPU.
+YOLO_DEVICE ?= $(if $(filter NPU,$(TARGET_DEVICE)),CPU,$(TARGET_DEVICE))
+YOLO_MODEL_PATH ?= $(if $(filter CPU,$(YOLO_DEVICE)),/models/yolo11n_int8_openvino_model,/models/yolo11n_openvino_model)
 
 # Semantic Service
 SEMANTIC_VLM_BACKEND ?= ovms

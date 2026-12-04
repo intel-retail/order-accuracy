@@ -100,6 +100,7 @@ services:
       VLM_BACKEND: ${VLM_BACKEND:-ovms}
       VLM_MODEL_PATH: ${VLM_MODEL_PATH:-/model/MiniCPM-V-4_5-int4}
       OPENVINO_DEVICE: ${TARGET_DEVICE:-GPU}
+      YOLO_DEVICE: ${YOLO_DEVICE:-}
       
       # OVMS settings (when VLM_BACKEND=ovms)
       OVMS_ENDPOINT: ${OVMS_ENDPOINT:-http://ovms-vlm:8000}
@@ -252,8 +253,9 @@ services:
       WORKERS: ${WORKERS:-1}
       # Device the YOLO detector (yolo_worker.py) should compile/run on; must
       # match TARGET_DEVICE so the selector doesn't silently default to CPU.
-      TARGET_DEVICE: ${TARGET_DEVICE:-CPU}
-      OPENVINO_DEVICE: ${OPENVINO_DEVICE:-${TARGET_DEVICE:-CPU}}
+      # YOLO_DEVICE (set by the Makefile) keeps YOLO on CPU when the VLM runs on the NPU.
+      TARGET_DEVICE: ${YOLO_DEVICE:-${TARGET_DEVICE:-CPU}}
+      OPENVINO_DEVICE: ${YOLO_DEVICE:-${OPENVINO_DEVICE:-${TARGET_DEVICE:-CPU}}}
       # Debug frame saving
       DEBUG_FRAMES_ENABLED: ${DEBUG_FRAMES_ENABLED:-true}
       # Clean up stale frames from MinIO on startup (ensures fresh start for benchmarking)
