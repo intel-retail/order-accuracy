@@ -4,7 +4,24 @@ Version history and changelog for Take-Away Order Accuracy.
 
 ---
 
-## Version 2026.3.0-rc3 (Latest)
+## Version 2026.3.0 (Latest)
+
+**General Availability Release**
+
+Promoted from `2026.3.0-rc3` with no code changes. All functionality is identical to `2026.3.0-rc3`.
+
+### Published Images
+
+| Image                                 | Tag        |
+| ------------------------------------- | ---------- |
+| `intel/order-accuracy-take-away`      | `2026.3.0` |
+| `intel/order-accuracy-frame-selector` | `2026.3.0` |
+| `intel/order-accuracy-take-away-ui`   | `2026.3.0` |
+| `intel/order-accuracy-take-away-rtsp` | `2026.3.0` |
+
+---
+
+## Version 2026.3.0-rc3
 
 ### What's New
 
