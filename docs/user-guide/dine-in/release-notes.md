@@ -1,6 +1,20 @@
 # Release Notes: Dine-In Order Accuracy
 
-## Version 2026.3.0-rc3 (Latest)
+## Version 2026.3.0 (Latest)
+
+**General Availability Release**
+
+Promoted from `2026.3.0-rc3` with no code changes. All functionality is identical to `2026.3.0-rc3`.
+
+### Published Images
+
+| Image                          | Tag        |
+| ------------------------------ | ---------- |
+| `intel/order-accuracy-dine-in` | `2026.3.0` |
+
+---
+
+## Version 2026.3.0-rc3
 
 ### What's New
 
