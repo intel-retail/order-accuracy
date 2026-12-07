@@ -19,6 +19,10 @@
 -include .env
 export
 
+# GPU group IDs differ per host; compose needs the numeric IDs (group names are not resolvable inside the images)
+RENDER_GID ?= $(shell getent group render | cut -d: -f3)
+VIDEO_GID ?= $(shell getent group video | cut -d: -f3)
+
 # =============================================================================
 # Configuration Variables (with defaults)
 # =============================================================================
