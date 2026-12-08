@@ -87,6 +87,15 @@ make build && make up
 make up REGISTRY=false
 ```
 
+To use `docker compose` directly instead of `make up`, the host's `video`/`render` group IDs must be known to Compose
+(they differ per host and cannot be resolved by name inside the containers). `make up` saves them to `.env`; run this
+once before the first plain `docker compose up -d` (or export `VIDEO_GID`/`RENDER_GID` yourself):
+
+```bash
+make sync-gpu-gids
+docker compose up -d
+```
+
 ### 4. Access Services
 
 | Service            | URL                   | Purpose                      |
