@@ -45,7 +45,7 @@ full per-platform sizing table and step-by-step instructions see [ovms-service/R
 
 ### Operating System
 
-Ubuntu 22.04 LTS is the validated platform (matches the `intel/dlstreamer:2025.2.0-ubuntu22` base image).
+Ubuntu 24.04 LTS is the validated platform (matches the `intel/dlstreamer:2026.3.0-ubuntu24` base image).
 
 ### Container Runtime
 

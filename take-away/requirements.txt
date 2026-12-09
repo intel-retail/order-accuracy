@@ -16,7 +16,7 @@ torchvision
 # Uses the INT8 OpenVINO model (yolo11n_int8_openvino_model) so PyTorch is only
 # needed for ultralytics bookkeeping, not for inference.
 ultralytics==8.3.0
-# openvino is already in the base image (intel/dlstreamer:2025.2.0-ubuntu22).
+# openvino is already in the base image (intel/dlstreamer:2026.3.0-ubuntu24).
 # openvino-genai is NOT needed — VLM inference uses OVMS (external service),
 # not local openvino_genai.VLMPipeline. The semantic_matcher.py fallback
 # gracefully handles the missing import.
