@@ -180,7 +180,7 @@ services:
       QSR_AUTONOMY_EVENT_TYPES: ${QSR_AUTONOMY_EVENT_TYPES:-order_failed,order_validated}
       
       # Fix for DLStreamer gvapython Python symbol conflicts
-      LD_PRELOAD: /lib/x86_64-linux-gnu/libpython3.10.so.1.0
+      LD_PRELOAD: /lib/x86_64-linux-gnu/libpython3.12.so.1.0
       
       # Network - append service names to host's NO_PROXY
       NO_PROXY: "${NO_PROXY},order-accuracy,minio,ovms-vlm,semantic-service,rtsp-streamer,host.docker.internal"
