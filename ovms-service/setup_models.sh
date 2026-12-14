@@ -118,6 +118,10 @@ fi
 _TARGET_DEVICE_FILE=$(read_env_value "TARGET_DEVICE" "${ENV_FILE}")
 TARGET_DEVICE_ENV="${TARGET_DEVICE:-${_TARGET_DEVICE_FILE:-GPU}}"
 case "${TARGET_DEVICE_ENV}" in
+    GPU.*[!0-9]*|GPU.)
+        echo "ERROR: Unsupported TARGET_DEVICE='${TARGET_DEVICE_ENV}' (GPU index must be digits only, e.g. GPU.1)"
+        exit 1
+        ;;
     CPU|GPU|GPU.[0-9]*) ;;  # GPU.<n> pins a specific GPU (e.g. GPU.1 for a dGPU)
     NPU)
         # Preconverted INT8 IR is downloaded as-is, so NPU's INT4 export can't be applied
