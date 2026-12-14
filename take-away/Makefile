@@ -33,6 +33,20 @@ ifdef _ENV_VIDEO_GID
 VIDEO_GID := $(_ENV_VIDEO_GID)
 endif
 
+# GID entries auto-written by sync-gpu-gids carry a marker comment and are refreshed from the host
+# (not trusted from .env), so a checkout moved to another host never keeps stale IDs.
+_gid_managed = $(shell grep -B1 '^$(1)=' .env 2>/dev/null | grep -c 'make sync-gpu-gids')
+ifneq ($(call _gid_managed,RENDER_GID),0)
+ifndef _ENV_RENDER_GID
+RENDER_GID := $(shell getent group render | cut -d: -f3)
+endif
+endif
+ifneq ($(call _gid_managed,VIDEO_GID),0)
+ifndef _ENV_VIDEO_GID
+VIDEO_GID := $(shell getent group video | cut -d: -f3)
+endif
+endif
+
 # Render group ID differs per host; detect it so GPU access works in containers
 RENDER_GID ?= $(shell getent group render | cut -d: -f3)
 VIDEO_GID ?= $(shell getent group video | cut -d: -f3)
@@ -384,13 +398,29 @@ build: check-env
 
 sync-gpu-gids:
 	@touch .env; [ -z "$$(tail -c1 .env)" ] || echo >> .env
-	@for kv in RENDER_GID=$(RENDER_GID) VIDEO_GID=$(VIDEO_GID); do \
-		k=$${kv%%=*}; v=$${kv#*=}; \
-		if [ -z "$$v" ]; then echo "$(RED)Error: $$k is empty - host has no matching group. Set $$k manually (shell or .env) to start GPU services.$(NC)"; exit 1; fi; \
+	@for kv in RENDER_GID=$(RENDER_GID):render VIDEO_GID=$(VIDEO_GID):video; do \
+		k=$${kv%%=*}; rest=$${kv#*=}; v=$${rest%%:*}; g=$${rest##*:}; \
+		host=$$(getent group $$g | cut -d: -f3); \
+		if [ -z "$$v" ] && [ "$(TARGET_DEVICE)" = "NPU" ]; then \
+			v=$$(stat -c %g $$(ls -d $(OVMS_DEVICE_NODE)/* 2>/dev/null | head -1) 2>/dev/null); \
+			[ -z "$$v" ] || echo "$(YELLOW)Note: no '$$g' group on host; using $(OVMS_DEVICE_NODE) group $$v for $$k$(NC)"; \
+		fi; \
+		if [ -z "$$v" ]; then \
+			if [ "$(TARGET_DEVICE)" = "NPU" ]; then echo "$(YELLOW)Warning: $$k not set (no '$$g' group or $(OVMS_DEVICE_NODE) device found)$(NC)"; continue; fi; \
+			echo "$(RED)Error: $$k is empty - host has no matching group. Set $$k manually (shell or .env) to start GPU services.$(NC)"; exit 1; \
+		fi; \
 		if grep -q "^$$k=" .env; then \
-			[ "$$(grep "^$$k=" .env | tail -1 | cut -d= -f2)" = "$$v" ] || echo "$(YELLOW)Warning: $$k in .env differs from the value in use ($$v)$(NC)"; \
+			cur=$$(grep "^$$k=" .env | tail -1 | cut -d= -f2); \
+			if grep -B1 "^$$k=" .env | head -1 | grep -q 'make sync-gpu-gids'; then \
+				if [ -n "$$host" ] && [ "$$cur" != "$$host" ]; then \
+					sed -i "s/^$$k=.*/$$k=$$host/" .env; \
+					echo "$(YELLOW)Updated $$k in .env: $$cur -> $$host (host changed)$(NC)"; \
+				fi; \
+			else \
+				[ "$$cur" = "$$v" ] || echo "$(YELLOW)Warning: $$k in .env differs from the value in use ($$v)$(NC)"; \
+			fi; \
 		else \
-			echo "$$k=$$v" >> .env; \
+			printf '%s\n%s=%s\n' "# auto-detected by make sync-gpu-gids" "$$k" "$$v" >> .env; \
 		fi; \
 	done
 
