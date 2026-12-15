@@ -1,12 +1,12 @@
 --extra-index-url "https://download.pytorch.org/whl/cpu"
-optimum-intel@git+https://github.com/huggingface/optimum-intel.git@a484bc6ee1175bbe8868bb53d2c42ab4c4802aa6
-accelerate==1.11.0
+optimum-intel==2.4.0
+accelerate==1.15.0
 diffusers==0.38.0  # for image generation
 einops==0.8.1
-nncf==2.19.0
+nncf==3.3.0
 numpy==2.2.6
-openvino-tokenizers==2025.4.1.0
-openvino==2025.4.1
+openvino-tokenizers==2026.0.0.0
+openvino==2026.0.0
 #optimum is in dependency list of optimum-intel
 pillow==13.0.0
 sentence_transformers==5.6.0
@@ -14,4 +14,4 @@ sentencepiece==0.2.1  # Required by: transformers
 timm==1.0.22
 torchvision
 torch==2.13.0+cpu
-transformers==5.5.0
+transformers==5.10.0
