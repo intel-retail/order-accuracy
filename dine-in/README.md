@@ -87,6 +87,15 @@ make up REGISTRY=false
 | ------------------------------ | ---------- |
 | `intel/order-accuracy-dine-in` | `2026.3.0` |
 
+To use `docker compose` directly instead of `make up`, the host's `video`/`render` group IDs must be known to Compose
+(they differ per host and cannot be resolved by name inside the containers). `make up` saves them to `.env` as
+`VIDEO_GID` and `RENDER_GID`; run this once before the first plain `docker compose up -d` (or export them yourself):
+
+```bash
+make sync-gpu-gids
+docker compose up -d
+```
+
 ### 4. Access Services
 
 | Service            | URL                        | Purpose                       |

@@ -76,6 +76,7 @@ This downloads and exports:
 - EasyOCR detection and recognition models
 
 > **Note:** Re-run this step any time you change `TARGET_DEVICE` in `.env`.
+> `TARGET_DEVICE` accepts `CPU`, `GPU`, `NPU`, or `GPU.<index>` (e.g. `GPU.1`) to pin a specific GPU on multi-GPU systems such as an iGPU + dGPU machine.
 
 ### 3. Build and Start
 
