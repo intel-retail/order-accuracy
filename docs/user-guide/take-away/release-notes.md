@@ -1,4 +1,4 @@
-# Take-Away Order Accuracy: Release Notes
+# Release Notes: Take-Away Order Accuracy
 
 Version history and changelog for Take-Away Order Accuracy.
 
@@ -25,12 +25,12 @@ Promoted from `2026.3.0-rc3` with no code changes. All functionality is identica
 
 ### What's New
 
-- **DLStreamer base image updated** to `intel/dlstreamer:2026.3.0-ubuntu24-rc3`.
+- **DL Streamer base image updated** to `intel/dlstreamer:2026.3.0-ubuntu24-rc3`.
 
 ### Published Images
 
-| Image                                 | Tag             |
-| -------------------------------------- | --------------- |
+| Image                                 | Tag            |
+| ------------------------------------- | -------------- |
 | `intel/order-accuracy-take-away`      | `2026.3.0-rc3` |
 | `intel/order-accuracy-frame-selector` | `2026.3.0-rc3` |
 | `intel/order-accuracy-take-away-ui`   | `2026.3.0-rc3` |
@@ -42,12 +42,12 @@ Promoted from `2026.3.0-rc3` with no code changes. All functionality is identica
 
 ### What's New
 
-- **DLStreamer base image updated** to `intel/dlstreamer:2026.2.0-ubuntu24-rc2`.
+- **DL Streamer base image updated** to `intel/dlstreamer:2026.2.0-ubuntu24-rc2`.
 
 ### Published Images
 
-| Image                                 | Tag             |
-| -------------------------------------- | --------------- |
+| Image                                 | Tag            |
+| ------------------------------------- | -------------- |
 | `intel/order-accuracy-take-away`      | `2026.2.0-rc2` |
 | `intel/order-accuracy-frame-selector` | `2026.2.0-rc2` |
 | `intel/order-accuracy-take-away-ui`   | `2026.2.0-rc2` |
@@ -63,8 +63,8 @@ Promoted from `2026.3.0-rc3` with no code changes. All functionality is identica
 
 ### Published Images
 
-| Image                                 | Tag             |
-| -------------------------------------- | --------------- |
+| Image                                 | Tag            |
+| ------------------------------------- | -------------- |
 | `intel/order-accuracy-take-away`      | `2026.2.0-rc1` |
 | `intel/order-accuracy-frame-selector` | `2026.2.0-rc1` |
 | `intel/order-accuracy-take-away-ui`   | `2026.2.0-rc1` |
